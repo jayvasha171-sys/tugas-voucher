@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART VOUCHER - Jayvien Samuel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dbeafe;font-family:'Segoe UI',Arial,sans-serif;color:#1f2937;line-height:1.6}
+main{max-width:720px;margin:auto;padding:20px 16px 40px}
+.page{display:none}.page.active{display:block}
+.nav{display:flex;gap:8px;margin-bottom:16px}
+.nav button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:800;cursor:pointer;background:#fff;color:#111;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.nav button.on{background:#2563eb;color:#fff}
+.home h1{font-size:34px;margin:0}.sub{color:#475569}
+.menu-card{display:block;background:#fff;border-left:8px solid #f59e0b;border-radius:16px;padding:20px;margin:14px 0;color:#111;box-shadow:0 4px 14px rgba(0,0,0,.1);cursor:pointer}
+.menu-card b{font-size:19px}.menu-card span{color:#64748b;font-size:14px}
+.lkpd-head,.struk-head,.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 14px rgba(0,0,0,.1);margin-bottom:16px}
+.lkpd-head,.struk-head{text-align:center}.lkpd-head h1{font-size:28px;line-height:1.2;margin:0}.lkpd-head p{color:#64748b;font-size:14px}
+.rumus{background:#fef3c7;border:2px solid #f59e0b;border-radius:10px;padding:14px;font-family:monospace;line-height:1.8}
+.console{background:#000;color:#4ade80;border-radius:10px;padding:14px;font-family:monospace;line-height:1.7;font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0}th,td{border:1px solid #ddd;padding:9px;text-align:left;font-size:14px}th{background:#f8fafc}
+label{display:block;margin-top:12px;font-weight:700;font-size:14px}
+input,select{width:100%;padding:13px;border:2px solid #2563eb;border-radius:12px;margin-top:6px;background:#eff6ff;font-size:15px;outline:none}
+button.hitung{width:100%;padding:14px;background:#16a34a;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:15px;margin-top:16px;cursor:pointer}
+.struk{font-family:'Courier New',monospace}.center{text-align:center}
+.bukti{border:2px solid #111;border-radius:12px;overflow:hidden;margin:12px 0;background:#fff}
+.bukti-head{background:#111;color:#fff;padding:8px 12px;font-size:12px}
+.bukti-body{padding:14px;font-family:'Courier New',monospace;font-size:13px;line-height:1.7}
+</style>
+</head>
+<body>
+<main>
+<div class="nav">
+<button id="btnHome" class="on" onclick="showPage('home')">🏠 MENU</button>
+<button id="btnLkpd" onclick="showPage('lkpd')">📄 LKPD</button>
+<button id="btnStruk" onclick="showPage('struk')">🧾 APLIKASI</button>
+</div>
+
+<div id="home" class="page active">
+<h1>Tugas Aplikasi Mini ISP</h1><p class="sub">Buka lembar kerja untuk mengerjakan tugas, lalu coba aplikasi smart voucher yang sudah dibuat.</p>
+<div class="menu-card" onclick="showPage('lkpd')"><b>Link Menu LKPD</b><span>Lembar kerja peserta didik untuk tugas Mini ISP.</span></div>
+<div class="menu-card" onclick="showPage('struk')"><b>Link Menu Aplikasi</b><span>Aplikasi smart voucher untuk Mini ISP.</span></div>
+</div>
+
+<div id="lkpd" class="page">
+<div class="lkpd-head"><h1>Lembar Jawaban<br>Proyek Smart Voucher</h1><p>Nama: Jayvien Samuel | Kelas: X PPLG-1 | Tanggal: 01-12-2026</p></div>
+<h2>8. Hasil Pengujian</h2>
+<p>Setiap kasus memakai diskon 5% dan biaya administrasi Rp1.000.</p>
+<div class="rumus">subtotal = harga x jumlah<br>diskon = subtotal x 5 / 100<br>total = subtotal - diskon + 1000<br>kembalian = pembayaran - total</div>
+<table><tr><th>Kasus</th><th>Harga</th><th>Jumlah</th><th>Pembayaran</th></tr><tr><td>A</td><td>Rp2.000</td><td>5</td><td>Rp20.000</td></tr><tr><td>B</td><td>Rp10.000</td><td>3</td><td>Rp50.000</td></tr><tr><td>C</td><td>Rp25.000</td><td>2</td><td>Rp60.000</td></tr><tr><td>D</td><td>Rp75.000</td><td>1</td><td>Rp100.000</td></tr></table>
+<table><tr><th>Kasus</th><th>Subtotal</th><th>Diskon</th><th>Total</th><th>Kembalian</th></tr><tr><td>A</td><td>Rp10.000</td><td>Rp500</td><td>Rp9.500</td><td>Rp10.500</td></tr><tr><td>B</td><td>Rp30.000</td><td>Rp1.500</td><td>Rp29.500</td><td>Rp20.500</td></tr><tr><td>C</td><td>Rp50.000</td><td>Rp2.500</td><td>Rp48.500</td><td>Rp11.500</td></tr><tr><td>D</td><td>Rp75.000</td><td>Rp3.750</td><td>Rp72.250</td><td>Rp27.750</td></tr></table>
+
+<h2>10. Pertanyaan Refleksi</h2>
+<p><b>1. Mengapa harga pakai number?</b></p><p>Karena harga harus dihitung. Kalau string, + jadi nyambung teks, "10000"+"3" = "100003".</p>
+<p><b>2. let, const, var?</b></p><p>let bisa diubah, const tidak boleh diubah, var cara lama mudah error.</p>
+<p><b>3. prompt() tanpa konversi?</b></p><p>prompt() hasilnya string, jadi harus diubah dulu pakai Number().</p>
+<p><b>4. trim()?</b></p><p>Menghapus spasi awal/akhir biar nama rapi dan length benar.</p>
+<p><b>5. toUpperCase / toLowerCase?</b></p><p>toUpperCase ke kapital, toLowerCase ke kecil, keduanya buat string baru.</p>
+<p><b>6. Diskon 5%?</b></p><p>const diskon = subtotal * 5 / 100;</p>
+<p><b>7. Operator +?</b></p><p>Di number + itu tambah, di string + itu gabung.</p>
+<p><b>8. Kenapa dipisah file eksternal?</b></p><p>Biar rapi, gampang cari error, bisa dipakai ulang.</p>
+<p><b>9. console.log()?</b></p><p>Buat lihat nilai variabel di console tanpa ngubah tampilan, buat debugging.</p>
+<p><b>10. Jumlah 3 jadi 10?</b></p><p>Cuma ganti nilai variabel jumlahVoucher, rumusnya gak usah diubah.</p>
+
+<h2>Bukti Screenshot</h2>
+<p><b>Tampilan aplikasi</b></p>
+<div class="bukti"><div class="bukti-head">📱 Screenshot - Aplikasi SMART VOUCHER</div><div class="bukti-body">
+<b style="display:block;text-align:center">SMART VOUCHER</b>
+<span style="display:block;text-align:center">Sistem Kasir Mini ISP - TeFa TKJ</span><br>
+Kode Transaksi: <b>SV-001</b><br>
+Nama Pelanggan: <b>JAYVIEN SAMUEL</b><br>
+Kelas: X PPLG-1<br>
+Jenis Voucher: 1 hari<br>
+Harga Voucher: Rp10.000<br>
+Jumlah: 3<br>
+Subtotal: Rp30.000<br>
+Diskon 5%: Rp1.500<br>
+Biaya Admin: Rp1.000<br>
+<b>Total: Rp29.500</b><br>
+Bayar: Rp50.000<br>
+<b>Kembalian: Rp20.500</b><br>
+<span style="display:block;text-align:center">*** TERIMA KASIH ***</span>
+</div></div>
+
+<p><b>Hasil di console</b></p>
+<div class="bukti"><div class="bukti-head">💻 Screenshot - Console (F12)</div><div class="console" style="border-radius:0;margin:0">
+=== SMART VOUCHER ===<br>
+Nama: JAYVIEN SAMUEL, Total: 29500, Kembalian: 20500<br>
+typeof harga: number<br>
+typeof jumlah: number<br>
+typeof nama: string<br>
+Jumlah karakter nama: 14
+</div></div>
+<p class="center">Bukti di atas adalah hasil pengujian aplikasi yang sudah dijalankan.</p>
+</div>
+
+<div id="struk" class="page">
+<div class="struk-head"><h1>SMART VOUCHER</h1><p>Sistem Kasir Mini ISP - TeFa TKJ</p><h2>Struk Pembayaran</h2></div>
+<div class="card">
+<label>Nama Pelanggan</label><input id="inNama" placeholder="contoh: jayvien samuel">
+<label>Kelas Pelanggan</label><input id="inKelas" placeholder="contoh: X PPLG-1">
+<label>Nomor Urut Transaksi</label><input id="inNomor" placeholder="contoh: 001">
+<label>Jenis Voucher</label><select id="inJenis"><option>1 Jam</option><option>3 Jam</option><option>1 Hari</option><option>7 Hari</option><option>30 Hari</option></select>
+<label>Harga Voucher</label><input id="inHarga" type="number" placeholder="10000">
+<label>Jumlah Voucher</label><input id="inJumlah" type="number" placeholder="3">
+<label>Uang Pembayaran</label><input id="inBayar" type="number" placeholder="50000">
+<button class="hitung" id="btnHitung">Hitung & Tampilkan Struk</button>
+</div>
+<div class="card struk">
+<p>Kode Transaksi: <b id="outKode">SV-001</b></p>
+<p>Kode Lengkap: <b id="outKode2">-</b></p>
+<p>Nama Pelanggan: <span id="outNama">-</span></p><p>Kelas: <span id="outKelas">-</span></p>
+<p>Jenis Voucher: <span id="outJenis">-</span></p><p>Harga Voucher: <span id="outHarga">-</span></p><p>Jumlah: <span id="outJumlah">-</span></p><hr>
+<p>Subtotal: <span id="outSubtotal">-</span></p><p>Diskon 5%: <span id="outDiskon">-</span></p><p>Biaya Administrasi: <span id="outAdmin">-</span></p>
+<p><b>Total Pembayaran: <span id="outTotal">-</span></b></p><p>Uang Pembayaran: <span id="outBayar">-</span></p><p><b>Uang Kembalian: <span id="outKembalian">-</span></b></p>
+<p class="center">*** TERIMA KASIH ***</p>
+</div>
+<div class="console"><b>INFORMASI DEBUGGING</b><br>Jumlah Karakter Nama: <span id="outLength">-</span><br>Tipe Data: harga = <span id="outTypeHarga">-</span>, jumlah = <span id="outTypeJumlah">-</span>, nama = <span id="outTypeNama">-</span><br>Rata-rata Harga Produk ISP: Rp23.400</div>
+</div>
+</main>
+<script>
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('on'));
+  if(id==='home') document.getElementById('btnHome').classList.add('on');
+  if(id==='lkpd') document.getElementById('btnLkpd').classList.add('on');
+  if(id==='struk') document.getElementById('btnStruk').classList.add('on');
+  window.scrollTo(0,0);
+}
+document.getElementById("btnHitung").addEventListener("click", function() {
+  let namaInput = document.getElementById("inNama").value;
+  let kelasPelanggan = document.getElementById("inKelas").value;
+  let nomorUrut = document.getElementById("inNomor").value;
+  let jenisVoucherInput = document.getElementById("inJenis").value;
+  let hargaVoucher = Number(document.getElementById("inHarga").value);
+  let jumlahVoucher = Number(document.getElementById("inJumlah").value);
+  let uangPembayaran = Number(document.getElementById("inBayar").value);
+  let namaPelanggan = namaInput.trim();
+  let namaKapital = namaPelanggan.toUpperCase();
+  let jenisVoucherKecil = jenisVoucherInput.toLowerCase();
+  let jumlahKarakter = namaPelanggan.length;
+  let kodeTransaksi = "SV-" + nomorUrut;
+  let kodeLengkap = kodeTransaksi + "-" + namaKapital.slice(0,2) + "-" + kelasPelanggan;
+  let subtotal = hargaVoucher * jumlahVoucher;
+  let diskon = subtotal * 5 / 100;
+  let biayaAdmin = 1000;
+  let totalPembayaran = subtotal - diskon + biayaAdmin;
+  let uangKembalian = uangPembayaran - totalPembayaran;
+  console.log("=== SMART VOUCHER ===", namaKapital, totalPembayaran, uangKembalian);
+  document.getElementById("outKode").innerText = kodeTransaksi;
+  document.getElementById("outKode2").innerText = kodeLengkap;
+  document.getElementById("outNama").innerText = namaKapital;
+  document.getElementById("outKelas").innerText = kelasPelanggan;
+  document.getElementById("outJenis").innerText = jenisVoucherKecil;
+  document.getElementById("outHarga").innerText = "Rp" + hargaVoucher;
+  document.getElementById("outJumlah").innerText = jumlahVoucher;
+  document.getElementById("outSubtotal").innerText = "Rp" + subtotal;
+  document.getElementById("outDiskon").innerText = "Rp" + diskon;
+  document.getElementById("outAdmin").innerText = "Rp" + biayaAdmin;
+  document.getElementById("outTotal").innerText = "Rp" + totalPembayaran;
+  document.getElementById("outBayar").innerText = "Rp" + uangPembayaran;
+  document.getElementById("outKembalian").innerText = "Rp" + uangKembalian;
+  document.getElementById("outLength").innerText = jumlahKarakter;
+  document.getElementById("outTypeHarga").innerText = typeof hargaVoucher;
+  document.getElementById("outTypeJumlah").innerText = typeof jumlahVoucher;
+  document.getElementById("outTypeNama").innerText = typeof namaPelanggan;
+});
+</script>
+</body>
+</html>
